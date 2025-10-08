@@ -1,94 +1,193 @@
-#Prerequisites
 
-Before starting, ensure you have:
+# 🧪 QA Engineer Assignment – Playwright Automated Test Suite
 
-   Node.js installed (v18 or higher recommended)
-   Check version:
+**Author:** Mahalakshmi
+**Tool:** Playwright (TypeScript/JavaScript)
+**Framework:** Page Object Model (POM)
+**Browsers Tested:** Chrome, Firefox, WebKit 
 
-         node -v
+---
 
+## 📋 Project Overview
 
-   npm (comes with Node.js)
-   Check version:
+This project contains automated test scripts developed using **Playwright** to validate critical user journeys of an e-commerce application.
+The suite includes **positive and negative test scenarios**, assertions for UI validation, proper test data management, and detailed reporting.
 
-         npm -v
+---
 
-Setup Instructions
-1. Extract the Zip File
+## 🚀 Features Covered
 
-     Extract GoQuant_Automation.zip to a folder of your choice, e.g., C:\Projects\GoQuant_Automation.
+The following core functionalities are automated:
 
-2. Open Terminal / Command Prompt
+• Registration and Login modules. 
+• Profile updates (Name, Age, Phone, Password). 
+• Voting system and Popular Model/Make sections. 
+• UI validation (placeholders, alignment, trimming spaces). 
+• Cross-browser (Chrome, Firefox) and mobile (responsive check). 
 
-Navigate to the project folder:
+---
 
-     cd C:\Projects\GoQuant_Automation
+## 🧱 Framework Structure (Page Object Model)
 
-3. Install Dependencies
-
-Install all required Node.js packages listed in package.json:
-
-     npm install
-
-
-This will install Playwright and other dependencies needed to run tests.
-
-4. Install Playwright Browsers
-
-Playwright requires browser binaries to run the tests. Install them using:
-
-     npx playwright install
-
-5. Run Tests
-
-To run all tests in headed mode (browser visible):
-
-     npx playwright test --headed
-
-
-To run tests in headless mode (browser runs in background):
-
-     npx playwright test
-
-6. View Test Report
-
-After tests complete, you can view the HTML report:
-
-     npx playwright show-report
-
-
-This will open a browser showing:
-
-    * Passed and failed tests
-
-    * Screenshots (if captured)
-
-    * Test durations and other details
-
-7. Optional: Run Specific Test
-
-To run a specific test file:
-
-     npx playwright test tests/yourTestFile.spec.js --headed
-
-8. Optional: Clean Test Results
-
-Delete previous test results before running again:
-
-     npx playwright test --project=chromium --retries=0 --reporter=html
-
-Folder Structure (Typical)
-GoQuant_Automation/
+```
+└───tests/
+|       car_rating_page.spec.js
+|       login.spec.js
+|       profile_page.spec.js
+|       register.spec.js
+|
 │
-├─ tests/               # Test scripts
-├─ pages/               # Page Object Models (if used)
-├─ reports/             # Test reports and screenshots
-├─ package.json         # Project dependencies
-├─ playwright.config.js # Playwright configuration
-└─ README.md            # This file
+├───Documents/
+│       Analysis & Recommendations.pdf
+│       Bug_Report.pdf
+│       Executive Summary.pdf
+│       Test Execution Report.pdf
+│       Test Plan.pdf
+│       TestCases_QA.xlsx
+├── pages/
+│       login.js
+│       register.js
+│  
+├── playwright.config.ts
+├── package.json
+└── README.md
+```
 
-Notes
+---
 
-Make sure your system allows the browser to launch (no strict firewall blocking).
+## ⚙️ Environment Setup
 
-Use --headed mode for debugging and --headless for CI/CD pipelines.
+### 1️⃣ Prerequisites
+
+Make sure you have the following installed:
+
+* **Node.js (v18 or later)**
+* **npm** (comes with Node.js)
+* **Git** (for version control)
+
+### 2️⃣ Installation Steps
+
+```bash
+# Clone or unzip the project
+cd playwright-automation
+
+# Install dependencies
+npm install
+
+# Install Playwright browsers
+npx playwright install
+```
+
+---
+
+## ▶️ Test Execution
+
+### Run All Tests (Headless Mode)
+
+```bash
+npx playwright test
+```
+
+### Run Tests in Headed Mode (visible browser)
+
+```bash
+npx playwright test --headed
+```
+
+### Run Specific Test File
+
+```bash
+npx playwright test tests/login.test.ts
+```
+
+### Cross-Browser Testing
+
+```bash
+npx playwright test --project=chromium
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+```
+
+---
+
+## 📊 Test Reporting
+
+### View HTML Report
+
+After test execution:
+
+```bash
+npx playwright show-report
+```
+
+This opens a detailed **HTML report** showing:
+
+* Test results (Pass/Fail)
+* Screenshots on failure
+* Execution time
+* Browser details
+
+---
+
+## 📸 Screenshots on Failure
+
+* The framework automatically captures screenshots when any test fails.
+* Screenshots are saved under:
+
+  ```
+  /test-results/<test-name>/screenshot.png
+  ```
+
+---
+
+## 🧪 Wait & Synchronization Strategy
+
+* Used **explicit waits** (Playwright’s `waitForSelector`, `waitForResponse`) to handle dynamic elements.
+* Avoided hard-coded sleeps.
+* Ensured tests are stable and not flaky.
+
+---
+
+## 🧾 Reporting & Logging
+
+* **Built-in HTML reporter** for test results
+* **Trace Viewer** for debugging complex issues:
+
+  ```bash
+  npx playwright show-trace trace.zip
+  ```
+
+---
+
+##  Best Practices Followed
+
+* Page Object Model (POM) for reusability
+* Explicit waits for reliability
+* Assertions for UI and functional validation
+* Clean, readable code with comments
+* Environment-independent configuration
+* Modular structure for scalability
+
+
+---
+## Test Documentation
+1. Test Plan(PDF)
+2. Test Execution Report(PDF)
+3. Bug Report(PDF)
+4. Analysis & Recommendations(PDF)
+5. Executive Summary(PDF)
+6. TestCases(xlsx)
+
+##  References
+
+* [Playwright Documentation](https://playwright.dev/docs/intro)
+* [Node.js Downloads](https://nodejs.org/)
+* [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer-intro)
+
+---
+
+##  Author
+
+**Name:** Mahalakshmi M
+**Email:** mahalakshmijghss@gmail.com
+
